@@ -1,0 +1,35 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mayur-portfolio
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mayur-portfolio
+  template:
+    metadata:
+      labels:
+        app: mayur-portfolio
+    spec:
+      containers:
+      - name: nginx
+        image: docker.io/mayurpatil5031/mayur-portfolio:v3
+        ports:
+        - containerPort: 80
+        imagePullPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mayur-portfolio-service
+spec:
+  type: NodePort
+  selector:
+    app: mayur-portfolio
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30081
+
