@@ -1,7 +1,9 @@
-FROM nginx:alpine
+FROM nginx:latest
 
-COPY index.html /usr/share/nginx/html/index.html
-COPY style.css /usr/share/nginx/html/style.css
-COPY script.js /usr/share/nginx/html/script.js
+WORKDIR /usr/share/nginx/html
+
+COPY index.html .
+COPY style.css .
+COPY script.js .
 
 EXPOSE 80
